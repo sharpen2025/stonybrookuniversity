@@ -2,6 +2,27 @@
 // See: https://next-intl.dev/docs/workflows/typescript#messages-arguments
 
 declare const messages: {
+  "Navigation": {
+    "Home": "Home",
+    "About_SBU": "About SBU",
+    "Overview_History": "Overview & History",
+    "Facts_Rankings": "Facts & Rankings",
+    "China_Engagement": "Stony Brook’s China Engagement",
+    "FLY_Program": "FLY Program",
+    "About_FLY": "About FLY",
+    "FLY@CHINA": "FLY@CHINA",
+    "FLY@KOREA": "FLY@KOREA",
+    "FLY@ITALY": "FLY@ITALY",
+    "How_to_Apply": "How to Apply",
+    "Contact_us": "Contact us",
+    "Intl_navigation": "한국어"
+  },
+  "Footer": {
+    "About_SBU": "About SBU",
+    "FLY_Program": "FLY Program",
+    "Contact_us": "Contact us",
+    "Follow_us": "Follow us"
+  },
   "HomePage": {
     "title": "SBU"
   },

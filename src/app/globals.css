@@ -39,6 +39,16 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --breakpoint-md: 769px;
+  --breakpoint-lg: 981px;
+  --breakpoint-xl: 1201px;
+
+  --color-main-text-color: #140f50;
+  --color-text-color-2: #1448ff;
+  --color-primary-text-color: #990000;
+  --color-main-bg-color: #990000;
+  --color-btn-bg-color: #1448ff;
+  --color-btn-hover-color: #0c2b99;
 }
 
 :root {

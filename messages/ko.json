@@ -1,4 +1,25 @@
 {
+  "Navigation": {
+    "Home": "홈페이지",
+    "About_SBU": "SBU 소개",
+    "Overview_History": "개요 및 역사",
+    "Facts_Rankings": "통계 및 순위",
+    "China_Engagement": "중국 교류",
+    "FLY_Program": "FLY 프로그램",
+    "About_FLY": "FLY 소개",
+    "FLY@CHINA": "FLY@중국",
+    "FLY@KOREA": "FLY@한국",
+    "FLY@ITALY": "FLY@이탈리아",
+    "How_to_Apply": "지원 방법",
+    "Contact_us": "문의하기",
+    "Intl_navigation": "English"
+  },
+  "Footer": {
+    "About_SBU": "SBU 소개",
+    "FLY_Program": "FLY 프로그램",
+    "Contact_us": "문의하기",
+    "Follow_us": "팔로우하기"
+  },
   "HomePage": {
     "title": "SBU"
   },

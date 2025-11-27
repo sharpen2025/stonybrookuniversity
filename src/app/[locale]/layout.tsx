@@ -2,11 +2,13 @@ import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
 import { Metadata } from "next";
+import { routing } from "@/i18n/routing";
+
 import "../globals.css";
 
 import localFont from "next/font/local";
+import Layout from "./_components/Layout";
 
 export const metadata: Metadata = {
   icons: {
@@ -42,9 +44,9 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${pretendard.variable} antialiased`}>
+      <body className={`${pretendard.variable} antialiased md:bg`}>
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <Layout>{children}</Layout>
         </NextIntlClientProvider>
       </body>
     </html>
