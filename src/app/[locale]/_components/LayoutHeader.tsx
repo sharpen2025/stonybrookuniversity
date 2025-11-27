@@ -34,7 +34,7 @@ export default function LayoutHeader({
             isMobileMenuOpen
               ? "bg-[url(/images/header/xmark-white.svg)] bg-[#080620]"
               : "bg-[url(/images/header/bars-white.svg)] bg-main-bg-color",
-            "md:hidden md:bg-transparent z-35 absolute right-2 top-1/2 translate-y-[-50%] inline-block w-12 h-12 rounded-[4px] bg-no-repeat bg-center"
+            "md:hidden md:bg-transparent z-35 absolute right-2 top-1/2 translate-y-[-50%] inline-block w-12 h-12 rounded-[4px] bg-no-repeat bg-center cursor-pointer"
           )}
         />
       </div>
