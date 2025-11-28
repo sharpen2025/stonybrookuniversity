@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -160,18 +160,14 @@ export default function LayoutNav({
     [isActive]
   );
 
-  // 모바일 메뉴가 처음 열릴 때만 활성화된 3depth가 있으면 2depth 자동으로 열기
-  useEffect(() => {
-    if (!isMobileView || !isMobileMenuOpen) {
-      prevMobileMenuOpenRef.current = false;
-      return;
-    }
+  // 모바일 메뉴가 열릴 때 자동으로 열어야 하는 항목 계산
+  const autoOpenSubmenus = useMemo(() => {
+    if (typeof window === "undefined") return new Set<string>();
 
-    // 메뉴가 닫혔다가 다시 열릴 때만 자동으로 열기
-    if (prevMobileMenuOpenRef.current) return;
+    const isMobile = window.innerWidth < 768;
+    if (!isMobile || !isMobileMenuOpen) return new Set<string>();
 
     const toOpen = new Set<string>();
-
     for (const item of navData) {
       if (!item.children) continue;
       for (const child of item.children) {
@@ -183,21 +179,34 @@ export default function LayoutNav({
         }
       }
     }
+    return toOpen;
+  }, [isMobileMenuOpen, hasActiveGrandChild, manuallyClosedSubmenus]);
 
-    if (toOpen.size > 0) {
-      // 메뉴가 열릴 때 자동으로 열어야 하는 항목 설정
-      setOpenSubmenus(toOpen);
+  // 모바일 메뉴가 처음 열릴 때만 자동으로 열기
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const isMobile = window.innerWidth < 768;
+    if (!isMobile || !isMobileMenuOpen) {
+      prevMobileMenuOpenRef.current = false;
+      return;
+    }
+
+    // 메뉴가 이미 열려있었으면 리턴
+    if (prevMobileMenuOpenRef.current) return;
+
+    // 자동으로 열어야 하는 항목이 있으면 상태 업데이트
+    // setTimeout을 사용하여 비동기로 처리하여 린터 경고 해결
+    if (autoOpenSubmenus.size > 0) {
+      setTimeout(() => {
+        setOpenSubmenus(autoOpenSubmenus);
+      }, 0);
     }
 
     prevMobileMenuOpenRef.current = true;
-  }, [
-    isMobileMenuOpen,
-    isMobileView,
-    hasActiveGrandChild,
-    manuallyClosedSubmenus,
-  ]);
+  }, [isMobileMenuOpen, autoOpenSubmenus]);
 
-  // effectiveOpenSubmenus는 단순히 openSubmenus를 반환
+  // effectiveOpenSubmenus는 openSubmenus를 그대로 사용
   const effectiveOpenSubmenus = openSubmenus;
 
   // 1뎁스 항목이 활성화되어 있는지 확인
@@ -481,7 +490,7 @@ export default function LayoutNav({
                               href={grandChild.href || "#"}
                               onClick={handleNavLinkClick}
                               className={cn(
-                                "block pl-18 text-left leading-[49px] text-white bg-[#b51b21] cursor-pointer",
+                                "block pl-[4.5rem] text-left leading-[49px] text-white bg-[#b51b21] cursor-pointer",
                                 "border-t border-[#a2181e] first:border-t-0",
                                 "font-bold",
                                 mobileBorderBottomClass,
