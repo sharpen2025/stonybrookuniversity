@@ -41,6 +41,9 @@ export default function LayoutNav({
   const pathname = usePathname();
   const normalizedPathname = stripLocaleFromPath(pathname);
   const [openSubmenus, setOpenSubmenus] = useState<Set<string>>(new Set());
+  const [manuallyClosedSubmenus, setManuallyClosedSubmenus] = useState<
+    Set<string>
+  >(new Set());
   const [isMobileView, setIsMobileView] = useState(false);
 
   useEffect(() => {
@@ -60,8 +63,16 @@ export default function LayoutNav({
       const next = new Set(prev);
       if (next.has(label)) {
         next.delete(label);
+        // 사용자가 수동으로 닫은 경우 추적
+        setManuallyClosedSubmenus((closed) => new Set(closed).add(label));
       } else {
         next.add(label);
+        // 사용자가 수동으로 열은 경우 닫힌 목록에서 제거
+        setManuallyClosedSubmenus((closed) => {
+          const updated = new Set(closed);
+          updated.delete(label);
+          return updated;
+        });
       }
       return next;
     });
@@ -71,6 +82,7 @@ export default function LayoutNav({
     if (isMobileView && isMobileMenuOpen) {
       onCloseMobileMenu?.();
       setOpenSubmenus(new Set());
+      setManuallyClosedSubmenus(new Set());
     }
   };
 
@@ -152,7 +164,12 @@ export default function LayoutNav({
       if (!item.children) continue;
 
       for (const child of item.children) {
-        if (hasActiveGrandChild(child) && !next.has(child.label)) {
+        // 수동으로 닫은 항목은 자동으로 다시 열지 않음
+        if (
+          hasActiveGrandChild(child) &&
+          !next.has(child.label) &&
+          !manuallyClosedSubmenus.has(child.label)
+        ) {
           next.add(child.label);
           changed = true;
         }
@@ -160,7 +177,13 @@ export default function LayoutNav({
     }
 
     return changed ? next : openSubmenus;
-  }, [hasActiveGrandChild, isMobileMenuOpen, isMobileView, openSubmenus]);
+  }, [
+    hasActiveGrandChild,
+    isMobileMenuOpen,
+    isMobileView,
+    openSubmenus,
+    manuallyClosedSubmenus,
+  ]);
 
   // 1뎁스 항목이 활성화되어 있는지 확인
   const isParentActive = (item: NavItem): boolean => {
@@ -396,7 +419,14 @@ export default function LayoutNav({
                   {child.href ? (
                     <Link
                       href={child.href}
-                      onClick={handleNavLinkClick}
+                      onClick={(e) => {
+                        if (childHasChildren) {
+                          e.preventDefault();
+                          toggleSubmenu(child.label);
+                        } else {
+                          handleNavLinkClick();
+                        }
+                      }}
                       className={cn(
                         "block pl-12 text-left leading-[49px] text-white bg-[#b51b21] cursor-pointer",
                         "border-t border-[#a2181e] first:border-t-0",
