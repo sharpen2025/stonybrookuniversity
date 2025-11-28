@@ -189,7 +189,7 @@ export default function LayoutNav({
         <li
           key={item.label}
           className={cn(
-            "relative cursor-pointer",
+            "relative group/parent cursor-pointer",
             isLast && "absolute right-0"
           )}
         >
@@ -199,6 +199,7 @@ export default function LayoutNav({
               "px-[60px] h-[80px] text-base",
               "lg:h-[90px] lg:px-[60px] lg:text-lg",
               "xl:px-[75px]",
+              "hover:bg-[#a5160e]",
               isLast && "bg-[#111] text-[#c1bcb6]"
             )}
             onClick={handleNavLinkClick}
