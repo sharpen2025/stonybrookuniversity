@@ -535,7 +535,7 @@ export default function LayoutNav({
           touchAction: "pan-y",
           WebkitTransform: "translate3d(0, 0, 0)",
           position: "fixed",
-          overflowY: "scroll",
+          overflowY: "auto",
           height: "calc(100dvh - 64px)",
         }}
       >
