@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -45,6 +45,7 @@ export default function LayoutNav({
     Set<string>
   >(new Set());
   const [isMobileView, setIsMobileView] = useState(false);
+  const prevMobileMenuOpenRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -61,19 +62,25 @@ export default function LayoutNav({
   const toggleSubmenu = (label: string) => {
     setOpenSubmenus((prev) => {
       const next = new Set(prev);
-      if (next.has(label)) {
+      const isClosing = next.has(label);
+
+      if (isClosing) {
         next.delete(label);
-        // 사용자가 수동으로 닫은 경우 추적
-        setManuallyClosedSubmenus((closed) => new Set(closed).add(label));
       } else {
         next.add(label);
-        // 사용자가 수동으로 열은 경우 닫힌 목록에서 제거
-        setManuallyClosedSubmenus((closed) => {
-          const updated = new Set(closed);
-          updated.delete(label);
-          return updated;
-        });
       }
+
+      // manuallyClosedSubmenus를 동시에 업데이트
+      setManuallyClosedSubmenus((closed) => {
+        const updated = new Set(closed);
+        if (isClosing) {
+          updated.add(label);
+        } else {
+          updated.delete(label);
+        }
+        return updated;
+      });
+
       return next;
     });
   };
@@ -83,6 +90,7 @@ export default function LayoutNav({
       onCloseMobileMenu?.();
       setOpenSubmenus(new Set());
       setManuallyClosedSubmenus(new Set());
+      prevMobileMenuOpenRef.current = false;
     }
   };
 
@@ -152,38 +160,45 @@ export default function LayoutNav({
     [isActive]
   );
 
-  const effectiveOpenSubmenus = useMemo(() => {
+  // 모바일 메뉴가 처음 열릴 때만 활성화된 3depth가 있으면 2depth 자동으로 열기
+  useEffect(() => {
     if (!isMobileView || !isMobileMenuOpen) {
-      return openSubmenus;
+      prevMobileMenuOpenRef.current = false;
+      return;
     }
 
-    const next = new Set(openSubmenus);
-    let changed = false;
+    // 메뉴가 닫혔다가 다시 열릴 때만 자동으로 열기
+    if (prevMobileMenuOpenRef.current) return;
+
+    const toOpen = new Set<string>();
 
     for (const item of navData) {
       if (!item.children) continue;
-
       for (const child of item.children) {
-        // 수동으로 닫은 항목은 자동으로 다시 열지 않음
         if (
           hasActiveGrandChild(child) &&
-          !next.has(child.label) &&
           !manuallyClosedSubmenus.has(child.label)
         ) {
-          next.add(child.label);
-          changed = true;
+          toOpen.add(child.label);
         }
       }
     }
 
-    return changed ? next : openSubmenus;
+    if (toOpen.size > 0) {
+      // 메뉴가 열릴 때 자동으로 열어야 하는 항목 설정
+      setOpenSubmenus(toOpen);
+    }
+
+    prevMobileMenuOpenRef.current = true;
   }, [
-    hasActiveGrandChild,
     isMobileMenuOpen,
     isMobileView,
-    openSubmenus,
+    hasActiveGrandChild,
     manuallyClosedSubmenus,
   ]);
+
+  // effectiveOpenSubmenus는 단순히 openSubmenus를 반환
+  const effectiveOpenSubmenus = openSubmenus;
 
   // 1뎁스 항목이 활성화되어 있는지 확인
   const isParentActive = (item: NavItem): boolean => {
