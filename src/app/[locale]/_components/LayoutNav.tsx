@@ -524,12 +524,20 @@ export default function LayoutNav({
       {/* 모바일 메뉴 */}
       <ul
         className={cn(
-          "absolute left-0 right-0 top-0 z-20",
+          "absolute left-0 right-0 top-[64px] z-20",
           "bg-[#b51b21] border-t border-[#dedede]",
-          "h-[calc(100vh-64px)] overflow-y-auto box-border",
+          "box-border",
           isMobileMenuOpen ? "block" : "hidden",
           "md:hidden"
         )}
+        style={{
+          WebkitOverflowScrolling: "touch",
+          touchAction: "pan-y",
+          WebkitTransform: "translate3d(0, 0, 0)",
+          position: "fixed",
+          overflowY: "scroll",
+          height: "calc(100dvh - 64px)",
+        }}
       >
         {navData.map((item) => renderMobileItem(item))}
       </ul>
