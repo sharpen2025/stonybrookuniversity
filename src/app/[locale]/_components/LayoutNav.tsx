@@ -182,7 +182,7 @@ export default function LayoutNav({
   const renderDesktopItem = (item: NavItem, isLast: boolean = false) => {
     const hasChildren = item.children && item.children.length > 0;
     const isSubmenuOpen = isMobileView && openSubmenus.has(item.label);
-    const active = isActive(item.href);
+    const parentActive = isParentActive(item);
 
     if (item.isLocaleToggle) {
       return (
@@ -222,7 +222,7 @@ export default function LayoutNav({
               "lg:h-[90px] lg:px-[60px] lg:text-base",
               "xl:px-[75px] xl:text-lg",
               "hover:bg-[#a5160e]",
-              active && "bg-[#a5160e]"
+              parentActive && "bg-[#a5160e]"
             )}
           >
             {t(item.label)}
@@ -235,7 +235,8 @@ export default function LayoutNav({
               "px-[30px] h-[80px] text-base",
               "lg:h-[90px] lg:px-[60px] lg:text-base",
               "xl:px-[75px] xl:text-lg",
-              "hover:bg-[#a5160e]"
+              "hover:bg-[#a5160e]",
+              parentActive && "bg-[#a5160e]"
             )}
           >
             {t(item.label)}
