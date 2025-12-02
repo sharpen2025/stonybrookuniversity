@@ -42,10 +42,13 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* breakpoints */
   --breakpoint-md: 769px;
   --breakpoint-lg: 981px;
   --breakpoint-xl: 1201px;
 
+  /* colors */
   --color-main-text-color: #140f50;
   --color-text-color-2: #1448ff;
   --color-primary-text-color: #990000;
@@ -129,5 +132,21 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-family-pretendard), var(--font-family-bitter),
+      var(--font-family-barlow-semi-condensed), sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-pretendard {
+    font-family: var(--font-family-pretendard), sans-serif;
+  }
+
+  .font-bitter {
+    font-family: var(--font-family-bitter), sans-serif;
+  }
+
+  .font-barlow-semi-condensed {
+    font-family: var(--font-family-barlow-semi-condensed), sans-serif;
   }
 }

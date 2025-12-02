@@ -4,6 +4,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { routing } from "@/i18n/routing";
+import { Bitter, Barlow_Semi_Condensed } from "next/font/google";
 
 import "../globals.css";
 
@@ -28,6 +29,19 @@ const pretendard = localFont({
   display: "swap",
 });
 
+const bitter = Bitter({
+  subsets: ["latin"],
+  variable: "--font-family-bitter",
+  display: "swap",
+});
+
+const barlowSemiCondensed = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-family-barlow-semi-condensed",
+  display: "swap",
+});
+
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -44,7 +58,9 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${pretendard.variable} antialiased md:bg`}>
+      <body
+        className={`${pretendard.variable} ${bitter.variable} ${barlowSemiCondensed.variable} antialiased`}
+      >
         <NextIntlClientProvider messages={messages}>
           <Layout>{children}</Layout>
         </NextIntlClientProvider>

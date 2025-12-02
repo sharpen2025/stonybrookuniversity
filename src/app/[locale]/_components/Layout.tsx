@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import LayoutHeader from "./LayoutHeader";
 import LayoutNav from "./LayoutNav";
+import LayoutFooter from "./LayoutFooter";
 
 interface Props {
   children: ReactNode;
@@ -59,7 +60,6 @@ export default function Layout({ children }: Props) {
       />
 
       {children}
-      {/* footer */}
       <div
         className={cn(
           isMobileMenuOpen ? "block" : "hidden",
@@ -67,6 +67,8 @@ export default function Layout({ children }: Props) {
           "md:hidden"
         )}
       />
+      {/* footer */}
+      <LayoutFooter />
     </>
   );
 }

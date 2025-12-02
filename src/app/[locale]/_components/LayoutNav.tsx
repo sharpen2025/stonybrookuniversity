@@ -517,7 +517,7 @@ export default function LayoutNav({
     <nav
       className={cn(
         "z-30 sticky left-0 top-0 bg-[#7b1a12]",
-        "font-['Barlow_Semi_Condensed',sans-serif]",
+        "font-barlow-semi-condensed",
         "md:h-[80px] lg:h-[90px]"
       )}
     >
