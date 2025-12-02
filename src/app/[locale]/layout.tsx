@@ -4,12 +4,12 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { routing } from "@/i18n/routing";
-import { Bitter, Barlow_Semi_Condensed } from "next/font/google";
+import { Bitter, Barlow_Semi_Condensed, Alumni_Sans } from "next/font/google";
 
 import "../globals.css";
 
 import localFont from "next/font/local";
-import Layout from "./_components/Layout";
+import Layout from "./_components/layout";
 
 export const metadata: Metadata = {
   icons: {
@@ -32,6 +32,12 @@ const pretendard = localFont({
 const bitter = Bitter({
   subsets: ["latin"],
   variable: "--font-family-bitter",
+  display: "swap",
+});
+
+const alumniSans = Alumni_Sans({
+  subsets: ["latin"],
+  variable: "--font-family-alumni-sans",
   display: "swap",
 });
 
@@ -59,7 +65,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
-        className={`${pretendard.variable} ${bitter.variable} ${barlowSemiCondensed.variable} antialiased`}
+        className={`${pretendard.variable} ${bitter.variable} ${barlowSemiCondensed.variable} ${alumniSans.variable} antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
           <Layout>{children}</Layout>

@@ -35,18 +35,18 @@ export const navData: NavItem[] = [
         ],
       },
       {
-        label: "How_to_Apply",
+        label: "How_To_Apply",
         href: "/fly?section=2",
       },
     ],
   },
   {
-    label: "Contact_us",
+    label: "Contact_Us",
     href: "/contact",
   },
   {
-    // Intl_navigation → locale 토글하게 쓰이는 특수 메뉴
-    label: "Intl_navigation",
+    // Intl_Navigation → locale 토글하게 쓰이는 특수 메뉴
+    label: "Intl_Navigation",
     isLocaleToggle: true,
   },
 ];

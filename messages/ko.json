@@ -10,18 +10,33 @@
     "FLY@CHINA": "FLY@중국",
     "FLY@KOREA": "FLY@한국",
     "FLY@ITALY": "FLY@이탈리아",
-    "How_to_Apply": "지원 방법",
-    "Contact_us": "문의하기",
-    "Intl_navigation": "English"
+    "How_To_Apply": "지원 방법",
+    "Contact_Us": "문의하기",
+    "Intl_Navigation": "English"
   },
   "Footer": {
     "About_SBU": "SBU 소개",
     "FLY_Program": "FLY 프로그램",
-    "Contact_us": "문의하기",
-    "Follow_us": "팔로우"
+    "Contact_Us": "문의하기",
+    "Follow_Us": "팔로우하기"
   },
   "HomePage": {
-    "title": "SBU"
+    "title": "SBU",
+    "Hero_Title": "자신의 기대를 뛰어넘으세요",
+    "Hero_Description_Top": "변화를 가져다 줄 수 있는 합리적인 교육이",
+    "Hero_Description_Bottom": "국제적으로 최상위권에 랭크된 스토니브룩에서 여러분을 기다립니다.",
+    "Upcoming_Title": "최신 소식",
+    "Upcoming_Description": "스토니브룩의 최신 뉴스와 이벤트를 확인하세요. 캠퍼스 활동, 연구 성과, 커뮤니티 성취 등 다양한 소식을 만나보세요.",
+    "Upcoming_Button": "전체 보기",
+    "Rankings_Title": "권위 있는 우수성 인정",
+    "Rankings_Rank1_Title": "뉴욕주 공립 대학*",
+    "Rankings_Rank2_Title": "전국 공립 대학*",
+    "Rankings_Rank3_Title": "사회 이동성 대학*",
+    "Rankings_Rank4_Title": "전국 대학*",
+    "Rankings_Description": "*U.S. News & World Report 2025 최고 대학",
+    "FLY_CTA_Title": "FLY 프로그램에 대해 더 알아보시겠습니까?",
+    "FLY_CTA_Subtitle": "스토니브룩에서 공부하고, 상하이에서 시작하세요",
+    "FLY_CTA_Button": "지원하기"
   },
   "AboutPage": {
     "title": "About SBU | SBU"

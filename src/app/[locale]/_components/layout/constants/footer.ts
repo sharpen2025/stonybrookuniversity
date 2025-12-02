@@ -15,7 +15,7 @@ export const footerData: FooterItem[] = [
     href: "/fly",
   },
   {
-    label: "Contact_us",
+    label: "Contact_Us",
     href: "/contact",
   },
 ];

@@ -54,7 +54,7 @@ const LayoutFooter = () => {
         </ul>
 
         <h3 className="font-bitter mt-[20px] font-bold text-sm md:text-base">
-          {t("Follow_us")}
+          {t("Follow_Us")}
         </h3>
 
         <div className="flex justify-center items-center mt-[20px] gap-[20px]">

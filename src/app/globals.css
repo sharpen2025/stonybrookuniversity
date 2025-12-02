@@ -47,6 +47,8 @@
   --breakpoint-md: 769px;
   --breakpoint-lg: 981px;
   --breakpoint-xl: 1201px;
+  --breakpoint-2xl: 1401px;
+  --breakpoint-3xl: 1601px;
 
   /* colors */
   --color-main-text-color: #140f50;
@@ -148,5 +150,9 @@
 
   .font-barlow-semi-condensed {
     font-family: var(--font-family-barlow-semi-condensed), sans-serif;
+  }
+
+  .font-alumni-sans {
+    font-family: var(--font-family-alumni-sans), sans-serif;
   }
 }

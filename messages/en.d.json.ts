@@ -13,18 +13,33 @@ declare const messages: {
     "FLY@CHINA": "FLY@CHINA",
     "FLY@KOREA": "FLY@KOREA",
     "FLY@ITALY": "FLY@ITALY",
-    "How_to_Apply": "How to Apply",
-    "Contact_us": "Contact us",
-    "Intl_navigation": "한국어"
+    "How_To_Apply": "How to Apply",
+    "Contact_Us": "Contact us",
+    "Intl_Navigation": "한국어"
   },
   "Footer": {
     "About_SBU": "About SBU",
     "FLY_Program": "FLY Program",
-    "Contact_us": "Contact us",
-    "Follow_us": "Follow us"
+    "Contact_Us": "Contact us",
+    "Follow_Us": "Follow us"
   },
   "HomePage": {
-    "title": "SBU"
+    "title": "SBU",
+    "Hero_Title": "Dare to Exceed Your Own Expectations",
+    "Hero_Description_Top": "A transformative and affordable education awaits you at Stony Brook,",
+    "Hero_Description_Bottom": "an internationally top-ranked institution.",
+    "Upcoming_Title": "What's Coming Up?",
+    "Upcoming_Description": "Browse recent news and events at Stony Brook. Stay up to date on campus activities, research breakthroughs, community achievements, and more.",
+    "Upcoming_Button": "See all events",
+    "Rankings_Title": "Authoritative Recognition of Excellence",
+    "Rankings_Rank1_Title": "public university in NY*",
+    "Rankings_Rank2_Title": "public university in the nation*",
+    "Rankings_Rank3_Title": "university for social mobility*",
+    "Rankings_Rank4_Title": "national universities*",
+    "Rankings_Description": "*U.S. News & World Report 2025 Best College",
+    "FLY_CTA_Title": "Interested in learning more about the FLY Program?",
+    "FLY_CTA_Subtitle": "Study at SBU, start in Shanghai",
+    "FLY_CTA_Button": "Apply Now"
   },
   "AboutPage": {
     "title": "About SBU | SBU"
