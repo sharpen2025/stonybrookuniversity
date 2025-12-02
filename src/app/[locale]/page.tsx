@@ -95,7 +95,7 @@ export default async function HomePage() {
         </h3>
 
         <div className="w-full md:w-[90%] xl:max-w-[1170px] m-auto">
-          <div className="p-[1.5rem_0] md:p-0 grid grid-cols-1 md:grid-cols-4 gap-x-[20px] gap-y-8">
+          <div className="p-[1.5rem_0] md:p-0 grid grid-cols-2 md:grid-cols-4 gap-x-[20px] gap-y-8">
             {rankingsData.map(({ title, description, number, isTop }) => (
               <div
                 key={`rankings-${title}`}
