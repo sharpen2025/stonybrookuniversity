@@ -201,6 +201,12 @@
     "title": "FLY@ITALY | SBU"
   },
   "ContactPage": {
-    "title": "Contact us | SBU"
+    "title": "Contact us | SBU",
+    "Hero_Title": "문의하기",
+    "For_Questions_About_FLY": "FLY 프로그램 문의",
+    "For_Questions_About_Admissions": "입학 문의",
+    "Tel": "전화",
+    "Email": "이메일",
+    "WeChat": "위챗"
   }
 }

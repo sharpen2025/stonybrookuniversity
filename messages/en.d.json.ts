@@ -204,7 +204,13 @@ declare const messages: {
     "title": "FLY@ITALY | SBU"
   },
   "ContactPage": {
-    "title": "Contact us | SBU"
+    "title": "Contact us | SBU",
+    "Hero_Title": "Contact us",
+    "For_Questions_About_FLY": "For questions about FLY",
+    "For_Questions_About_Admissions": "For questions about Admissions",
+    "Tel": "Tel",
+    "Email": "Email",
+    "WeChat": "WeChat"
   }
 };
 export default messages;
