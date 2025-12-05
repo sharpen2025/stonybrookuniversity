@@ -13,8 +13,15 @@ import {
   nobelPrizeWinnersData,
   researchProgramsData1,
   researchProgramsData2,
+  campusLocationNumData,
+  campusLodationData,
+  campusResidencesData,
+  campusSafetyData,
+  campusSafetyProgramsData,
+  chinaEngagementData,
 } from "./_constants";
 import { cn } from "@/lib/utils";
+import { campusAmenitiesData } from "./_constants/campus-amenities";
 
 export async function generateMetadata({
   params,
@@ -32,6 +39,7 @@ export async function generateMetadata({
 export default async function AboutPage() {
   const t = await getTranslations("AboutPage");
   const tCommon = await getTranslations("Common");
+  const tNavigation = await getTranslations("Navigation");
 
   return (
     <div className="font-bitter">
@@ -51,8 +59,11 @@ export default async function AboutPage() {
           </h1>
         </div>
       </div>
-      {/* Overview & History section */}
-      <div className="p-[2.5rem_0_2rem] md:p-[92px_0_60px] text-[1.8rem] md:text-[40px] text-primary-text-color text-center font-semibold">
+      {/* Overview & History section (1) */}
+      <div
+        className="p-[2.5rem_0_2rem] md:p-[92px_0_60px] text-[1.8rem] md:text-[40px] text-primary-text-color text-center font-semibold"
+        id="section-1"
+      >
         {t("Overview_History_Title")}
       </div>
       {/* Overview & History introduction */}
@@ -109,8 +120,11 @@ export default async function AboutPage() {
           </div>
         </div>
       </div>
-      {/* Facts & Rankings section */}
-      <div className="p-[2.5rem_0_2rem] md:p-[92px_0_60px] text-[1.8rem] md:text-[40px] text-primary-text-color text-center font-semibold">
+      {/* Facts & Rankings section (2) */}
+      <div
+        className="p-[2.5rem_0_2rem] md:p-[92px_0_60px] text-[1.8rem] md:text-[40px] text-primary-text-color text-center font-semibold"
+        id="section-2"
+      >
         {t("Facts_Rankings_Title")}
       </div>
       {/* Suny System section */}
@@ -535,13 +549,198 @@ export default async function AboutPage() {
           </div>
         </div>
       </div>
+      {/* Campus Location section */}
+      <div className="p-[80px_0]">
+        <div className="w-full md:w-[90%] xl:w-full xl:max-w-[1170px] m-auto p-[0_0.7rem] md:p-0 flex flex-col md:flex-row gap-6 md:gap-12.5">
+          <Image
+            src="/images/about/facts-history.jpg"
+            alt="pic"
+            width={328}
+            height={368}
+            className="w-full md:max-w-[328px] md:max-h-[368px] h-auto object-cover"
+          />
 
-      {/*  */}
-      <div className="p-10"></div>
+          <div>
+            <h3 className="text-[32px] font-semibold">
+              {t("Campus_Location_Title")}
+            </h3>
 
-      {/*  */}
+            <div className="mt-[25px] flex">
+              {campusLocationNumData.map(({ num, text }) => (
+                <div
+                  key={text}
+                  className="pl-0 md:pl-[50px] not-first:ml-[80px] flex flex-col items-start"
+                >
+                  <span className="text-[30px] text-primary-text-color font-semibold">
+                    {num}
+                  </span>
+                  <p className="text-lg font-semibold">{t(text)}</p>
+                </div>
+              ))}
+            </div>
 
-      {/*  */}
+            <div className="mt-[40px] flex flex-col items-start">
+              <h4 className="text-[26px] font-semibold">
+                {t("Campus_Location_Location_Title")}
+              </h4>
+
+              <ul className="font-semibold">
+                {campusLodationData.map((location) => (
+                  <li
+                    key={location}
+                    className="relative text-lg before:content-[''] before:inline-block before:w-[6px] before:h-[6px] before:mr-[6px] before:rounded-full before:bg-main-bg-color before:align-[3px] mt-[18px]"
+                  >
+                    {t(location)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/*  */}
+          </div>
+        </div>
+      </div>
+      {/* Campus Residences section */}
+      <div className="p-[50px_0_65px] text-center bg-[url(/images/about/bg-1.jpg)] bg-no-repeat bg-center bg-cover">
+        <h2 className="mb-[10px] text-[1.6rem] md:text-[2.25rem] leading-[1em] font-semibold">
+          {t("Campus_Residences_Title")}
+        </h2>
+        <p className="text-lg md:text-[28px] font-semibold">
+          {t("Campus_Residences_1")}
+        </p>
+
+        <div className="flex flex-col">
+          {campusResidencesData.map(({ num, text1, text2 }) => (
+            <div key={text1} className="flex flex-col items-center mt-8">
+              <span className="text-[28px] text-primary-text-color font-semibold leading-6">
+                {num}
+              </span>
+              <p className="text-lg font-semibold mt-[10px]">{t(text1)}</p>
+              {text2 && (
+                <p className="text-lg font-semibold mt-[10px]">{t(text2)}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      {/* Campus Amenities section */}
+      <div className="p-[45px_0_35px] bg-[url(/images/about/bg-7.png)] bg-no-repeat bg-center bg-cover">
+        <div className="w-full md:w-[90%] xl:w-full xl:max-w-[1170px] m-auto">
+          <h2 className="text-center text-white text-[1.6rem] md:text-[2.25rem] leading-[1em] font-semibold">
+            {t("Campus_Amenities_Title")}
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 mt-[50px] p-[0_0.7rem] md:p-0 gap-x-[20px] gap-y-[20px] md:gap-y-[40px]">
+            {campusAmenitiesData.map(({ image, title }) => (
+              <div
+                key={title}
+                className="flex flex-col gap-[20px] items-center"
+              >
+                <Image
+                  src={image}
+                  alt="pic"
+                  width={376}
+                  height={225}
+                  className="w-full h-auto object-cover"
+                />
+
+                <span className="text-lg font-semibold text-white">
+                  {t(title)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* Campus Safety section */}
+      <div className="p-[2rem_0_0] md:p-[85px_0_0] bg-white">
+        <div className="w-full md:w-[90%] xl:w-full xl:max-w-[1170px] m-auto p-[0_0.7rem] md:p-0 flex flex-col md:flex-row gap-6 md:gap-[35px]">
+          {/* content */}
+          <div className="w-full">
+            <h3 className="text-[26px] font-semibold">
+              {t("Campus_Safety_Title")}
+            </h3>
+
+            <ul className="font-semibold">
+              {campusSafetyData.map((safety) => (
+                <li
+                  key={safety}
+                  className="relative text-lg before:content-[''] before:inline-block before:w-[6px] before:h-[6px] before:mr-[6px] before:rounded-full before:bg-main-bg-color before:align-[3px] mt-[18px]"
+                >
+                  {t(safety)}
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="text-[26px] font-semibold mt-[30px]">
+              {t("Campus_Safety_Programs_Title")}
+            </h3>
+
+            <ul className="font-semibold">
+              {campusSafetyProgramsData.map((safetyProgram) => (
+                <li
+                  key={safetyProgram}
+                  className="relative text-lg before:content-[''] before:inline-block before:w-[6px] before:h-[6px] before:mr-[6px] before:rounded-full before:bg-main-bg-color before:align-[3px] mt-[18px]"
+                >
+                  {t(safetyProgram)}
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-[30px] text-[26px] font-semibold">
+              {t("Campus_Safety_Reporting_System_Title")}
+              <p className="text-lg mt-[5px] text-right">
+                <span className="inline-block w-[40px] h-[3px] mr-[10px] bg-[#dd444a] align-middle"></span>
+                {t("Campus_Safety_Reporting_System_1")}
+              </p>
+            </h3>
+
+            <Image
+              src="/images/about/9.png"
+              alt="pic"
+              width={597}
+              height={222}
+              className="w-full h-auto object-cover"
+            />
+          </div>
+
+          {/* image */}
+          <Image
+            src="/images/about/8.jpg"
+            alt="pic"
+            width={538}
+            height={615}
+            className="w-full md:max-w-[538px] md:max-h-[615px] h-auto object-cover"
+          />
+        </div>
+      </div>
+      {/* Stony Brook’s China Engagement section (3) */}
+      <div
+        className="p-[2.5rem_0_2rem] md:p-[92px_0_60px] text-[1.8rem] md:text-[40px] text-primary-text-color text-center font-semibold"
+        id="section-3"
+      >
+        {tNavigation("China_Engagement")}
+      </div>
+      {/* Stony Brook’s China Engagement Content section */}
+      <div className="p-[0_0_3rem] md:p-[0_0_120px] bg-[#eee]">
+        <div className="w-full md:w-[90%] xl:w-full xl:max-w-[1170px] m-auto p-[1rem_0.7rem] md:p-[100px_0_0_0]">
+          {chinaEngagementData.map((content) => (
+            <p
+              key={content}
+              className="m-[18px_0] text-lg leading-9 font-semibold"
+            >
+              {t(content)}
+            </p>
+          ))}
+
+          <Button
+            className="m-[2.5rem_auto_0] md:m-[2.5rem_0_0]"
+            href="https://sbiahu.ahu.edu.cn/"
+            target="_blank"
+          >
+            {tCommon("Learn_More")}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

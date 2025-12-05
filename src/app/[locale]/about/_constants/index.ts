@@ -5,3 +5,7 @@ export * from "./medals";
 export * from "./research-programs";
 export * from "./colleges-schools";
 export * from "./nobel-prize-winners";
+export * from "./campus-location";
+export * from "./campus-residences";
+export * from "./campus-safety";
+export * from "./china-engagement";
