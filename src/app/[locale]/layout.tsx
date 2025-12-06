@@ -10,6 +10,7 @@ import "../globals.css";
 
 import localFont from "next/font/local";
 import Layout from "./_components/layout";
+import ScrollToHash from "./_components/ScrollToHash";
 
 export const metadata: Metadata = {
   icons: {
@@ -68,7 +69,10 @@ export default async function LocaleLayout({ children, params }: Props) {
         className={`${pretendard.variable} ${bitter.variable} ${barlowSemiCondensed.variable} ${alumniSans.variable} antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
-          <Layout>{children}</Layout>
+          <Layout>
+            <ScrollToHash />
+            {children}
+          </Layout>
         </NextIntlClientProvider>
       </body>
     </html>
