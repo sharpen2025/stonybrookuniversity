@@ -25,7 +25,7 @@ export const navData: NavItem[] = [
     label: "FLY_Program",
     href: "/fly",
     children: [
-      { label: "About_FLY", href: "/fly/?section=1" },
+      { label: "About_FLY", href: "/fly#section-1" },
       {
         label: "FLY_Program",
         children: [
@@ -36,7 +36,7 @@ export const navData: NavItem[] = [
       },
       {
         label: "How_To_Apply",
-        href: "/fly?section=2",
+        href: "/fly#section-2",
       },
     ],
   },

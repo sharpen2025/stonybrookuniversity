@@ -11,7 +11,7 @@ const buttonVariants = cva("font-medium cursor-pointer font-bitter", {
       default:
         "flex items-center justify-center w-[240px] leading-15 bg-main-bg-color text-white",
       outline:
-        "flex items-center justify-center w-[216px] h-[46px] mx-auto text-lg text-primary-text-color text-center border-2 border-main-bg-color rounded-none hover:bg-main-bg-color hover:text-white bg-[url(/images/fly/arrow.png)] hover:bg-[url(/images/fly/arrow-active.png)] bg-no-repeat [background-position:180px_center] bg-[length:10px] bg-white",
+        "flex items-center justify-center w-[216px] h-[46px] mx-auto text-lg text-primary-text-color text-center border-2 border-main-bg-color rounded-none hover:bg-main-bg-color hover:text-white bg-[url(/images/fly/arrow.png)] hover:bg-[url(/images/fly/arrow-active.png)] bg-no-repeat bg-position-[180px_center] bg-[length:10px] bg-white",
       outlineWhite:
         "flex items-center justify-center w-[176px] h-[44px] mx-auto text-lg text-white text-center border-1 border-white rounded-none font-bold",
       outlinePrimary:
