@@ -25,7 +25,8 @@ declare const messages: {
     "About_SBU": "About SBU",
     "FLY_Program": "FLY Program",
     "Contact_Us": "Contact us",
-    "Follow_Us": "Follow us"
+    "Follow_Us": "Follow us",
+    "Copyright_Text": "Copyright © Stony Brook University 2025. ICP License: 14059835-26"
   },
   "HomePage": {
     "title": "SBU",

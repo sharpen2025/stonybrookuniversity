@@ -67,7 +67,7 @@ const LayoutFooter = () => {
 
         {/*  */}
         <div className="p-[20px_1.5rem] md:p-[30px_0] text-center text-white text-sm md:text-base font-bitter font-bold">
-          版权所属 美国石溪大学2025 京ICP备14059835号-26
+          {t("Copyright_Text")}
         </div>
       </div>
     </footer>
