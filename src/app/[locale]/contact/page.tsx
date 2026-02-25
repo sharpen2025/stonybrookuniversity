@@ -43,7 +43,7 @@ export default async function ContactPage() {
       <div className="p-[2rem_0_3rem] md:p-[70px_0_170px] bg-white">
         <div className="w-full md:w-[90%] xl:w-full xl:max-w-[1170px] m-auto p-[0_1rem]">
           <div className="flex flex-col md:flex-row gap-8 md:gap-[150px] justify-center">
-            {contactData.map(({ title, tel, email, wechat }) => (
+            {contactData.map(({ title, tel, email, kakaotalk }) => (
               <div key={title}>
                 <h3 className="text-[22px] leading-[1em] font-semibold mb-[25px] text-primary-text-color">
                   {t(title)}
@@ -65,9 +65,11 @@ export default async function ContactPage() {
                   </a>
                 </p>
 
-                <p className="text-lg font-semibold mt-[12px]">{`${t(
-                  wechat.key
-                )}: ${wechat.value}`}</p>
+                {kakaotalk?.key && kakaotalk.value && (
+                  <p className="text-lg font-semibold mt-[12px]">{`${t(
+                    kakaotalk.key,
+                  )}: ${kakaotalk.value}`}</p>
+                )}
               </div>
             ))}
           </div>

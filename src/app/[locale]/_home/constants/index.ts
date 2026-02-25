@@ -23,13 +23,13 @@ export const rankingsData: RankingsItem[] = [
   {
     title: "Rankings_Rank3_Title",
     description: "Rankings_Description",
-    number: "15",
+    number: "13",
     isTop: false,
   },
   {
     title: "Rankings_Rank4_Title",
     description: "Rankings_Description",
-    number: "58",
+    number: "59",
     isTop: true,
   },
 ];

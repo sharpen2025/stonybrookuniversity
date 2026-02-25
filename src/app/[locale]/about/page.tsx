@@ -18,10 +18,10 @@ import {
   campusResidencesData,
   campusSafetyData,
   campusSafetyProgramsData,
-  chinaEngagementData,
+  campusAmenitiesData,
+  koreaEngagementData,
 } from "./_constants";
 import { cn } from "@/lib/utils";
-import { campusAmenitiesData } from "./_constants/campus-amenities";
 
 export async function generateMetadata({
   params,
@@ -39,7 +39,6 @@ export async function generateMetadata({
 export default async function AboutPage() {
   const t = await getTranslations("AboutPage");
   const tCommon = await getTranslations("Common");
-  const tNavigation = await getTranslations("Navigation");
 
   return (
     <div className="font-bitter">
@@ -350,7 +349,7 @@ export default async function AboutPage() {
               className={cn(
                 "flex flex-col text-center w-full p-[25px_0]",
                 "border-r-0 md:border-r-2 border-r-[#94120b]",
-                "border-b-2 md:border-b-0 border-b-[#94120b]"
+                "border-b-2 md:border-b-0 border-b-[#94120b]",
               )}
             >
               <h3 className="text-center text-[32px] font-semibold">
@@ -499,7 +498,7 @@ export default async function AboutPage() {
             className={cn(
               "w-full flex flex-col p-[20px_2.5rem]",
               "border-r-0 md:border-r-2 border-r-[#94120b]",
-              "border-b-2 md:border-b-0 border-b-[#94120b]"
+              "border-b-2 md:border-b-0 border-b-[#94120b]",
             )}
           >
             <h3 className="text-black text-[32px] font-semibold">
@@ -718,12 +717,12 @@ export default async function AboutPage() {
         className="p-[2.5rem_0_2rem] md:p-[92px_0_60px] text-[1.8rem] md:text-[40px] text-primary-text-color text-center font-semibold"
         id="section-3"
       >
-        {tNavigation("China_Engagement")}
+        {t("Korea_Engagement_Title")}
       </div>
       {/* Stony Brook’s China Engagement Content section */}
       <div className="p-[0_0_3rem] md:p-[0_0_120px] bg-[#eee]">
         <div className="w-full md:w-[90%] xl:w-full xl:max-w-[1170px] m-auto p-[1rem_0.7rem] md:p-[100px_0_0_0]">
-          {chinaEngagementData.map((content) => (
+          {koreaEngagementData.map((content) => (
             <p
               key={content}
               className="m-[18px_0] text-lg leading-9 font-semibold"
@@ -734,7 +733,7 @@ export default async function AboutPage() {
 
           <Button
             className="m-[2.5rem_auto_0] md:m-[2.5rem_0_0]"
-            href="https://sbiahu.ahu.edu.cn/"
+            href="https://sunymba.imweb.me/"
             target="_blank"
           >
             {tCommon("Learn_More")}

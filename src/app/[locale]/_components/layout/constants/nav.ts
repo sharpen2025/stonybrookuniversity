@@ -18,7 +18,7 @@ export const navData: NavItem[] = [
     children: [
       { label: "Overview_History", href: "/about#section-1" },
       { label: "Facts_Rankings", href: "/about#section-2" },
-      { label: "China_Engagement", href: "/about#section-3" },
+      { label: "Korea_Engagement", href: "/about#section-3" },
     ],
   },
   {

@@ -11,7 +11,7 @@ declare const messages: {
     "About_SBU": "About SBU",
     "Overview_History": "Overview & History",
     "Facts_Rankings": "Facts & Rankings",
-    "China_Engagement": "Stony Brook’s China Engagement",
+    "Korea_Engagement": "Stony Brook’s Korea Engagement",
     "FLY_Program": "FLY Program",
     "About_FLY": "About FLY",
     "FLY@CHINA": "FLY@CHINA",
@@ -41,9 +41,9 @@ declare const messages: {
     "Rankings_Rank2_Title": "public university in the nation*",
     "Rankings_Rank3_Title": "university for social mobility*",
     "Rankings_Rank4_Title": "national universities*",
-    "Rankings_Description": "*U.S. News & World Report 2025 Best College",
+    "Rankings_Description": "*U.S. News & World Report 2026 Best College",
     "FLY_CTA_Title": "Interested in learning more about the FLY Program?",
-    "FLY_CTA_Subtitle": "Study at SBU, start in Shanghai",
+    "FLY_CTA_Subtitle": "Study at SBU, start in Seoul",
     "FLY_CTA_Button": "Apply Now"
   },
   "AboutPage": {
@@ -189,9 +189,11 @@ declare const messages: {
     "Campus_Safety_Programs_2": "Residential Safety Program & Walk Service",
     "Campus_Safety_Reporting_System_Title": "FBI-National Incident-Based Reporting System",
     "Campus_Safety_Reporting_System_1": "Stony Brook University",
-    "China_Engagement_1": "Stony Brook University is home to over 3,400 international students from more than 100 countries, including approximately 1,500 from China.",
-    "China_Engagement_2": "The university is proud to partner with a global network of esteemed institutions and maintains strong ties with top Chinese universities such as Peking University, Tsinghua University, Tongji University, and Anhui University.",
-    "China_Engagement_3": "In 2020, Stony Brook and Anhui University launched the Stony Brook Institute at Anhui University (SBIAHU) to cultivate globally prepared graduates. As the first U.S.-China joint institute in Anhui Province, SBIAHU combines the academic strengths of both institutions with a focus on STEM education."
+    "Korea_Engagement_Title": "Stony Brook’s Engagement with Korea",
+    "Korea_Engagement_1": "Stony Brook University is a leading global research institution with more than 3,000 international students representing over 100 countries. Korean students are an integral part of this diverse academic community, actively engaging in rigorous academic programs, research initiatives, and a broad range of campus activities that foster global perspectives.",
+    "Korea_Engagement_2": "The University maintains sustained academic partnerships with institutions across Korea through undergraduate exchange programs, short-term academic initiatives, and articulated academic pathways. Stony Brook currently collaborates with several leading Korean universities, including Seoul National University, Yonsei University, Korea University, and Sogang University, supporting ongoing educational and scholarly exchange.",
+    "Korea_Engagement_3": "At the graduate level, Stony Brook partners with the Seoul School of Integrated Sciences & Technologies (aSSIST) to offer the MS in Technology Management – MBA Global Dual Degree Program. This joint program delivers practice-oriented, globally focused management education designed for professionals in technology-driven industries.",
+    "Korea_Engagement_4": "Stony Brook University remains committed to further strengthening undergraduate and graduate education and research collaboration between Korea and the United States, and to supporting Korean students as they pursue academic excellence and global leadership."
   },
   "FlyPage": {
     "title": "FLY Program | SBU",
@@ -351,7 +353,8 @@ declare const messages: {
     "For_Questions_About_Admissions": "For questions about Admissions",
     "Tel": "Tel",
     "Email": "Email",
-    "WeChat": "WeChat"
+    "WeChat": "WeChat",
+    "KakaoTalk": "KakaoTalk ID"
   }
 };
 export default messages;

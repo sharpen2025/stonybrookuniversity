@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <style>.cls-1 { fill: #fff; stroke-width: 0px; }</style>
+  </defs>
+  <path class="cls-1" fill-rule="evenodd" d="M1.143 0q-0.446 0-0.795 0.339t-0.348 0.804v29.714q0 0.464 0.348 0.804t0.795 0.339h29.714q0.446 0 0.795-0.339t0.348-0.804v-29.714q0-0.464-0.348-0.804t-0.795-0.339h-29.714zM7.161 8h6.161l5.357 8v-8h6.161v16h-6.161l-5.357-8v8h-6.161v-16z"/>
+</svg>

@@ -8,7 +8,7 @@
     "About_SBU": "SBU 소개",
     "Overview_History": "개요 및 역사",
     "Facts_Rankings": "통계 및 순위",
-    "China_Engagement": "중국 교류",
+    "Korea_Engagement": "한국 교류",
     "FLY_Program": "FLY 프로그램",
     "About_FLY": "FLY 소개",
     "FLY@CHINA": "FLY@중국",
@@ -38,9 +38,9 @@
     "Rankings_Rank2_Title": "전국 공립 대학*",
     "Rankings_Rank3_Title": "사회 이동성 대학*",
     "Rankings_Rank4_Title": "전국 대학*",
-    "Rankings_Description": "*U.S. News & World Report 2025 최고 대학",
+    "Rankings_Description": "*U.S. News & World Report 2026 최고 대학",
     "FLY_CTA_Title": "FLY 프로그램에 대해 더 알아보시겠습니까?",
-    "FLY_CTA_Subtitle": "스토니브룩에서 공부하고, 상하이에서 시작하세요",
+    "FLY_CTA_Subtitle": "스토니브룩에서 공부하고, 서울에서 시작하세요",
     "FLY_CTA_Button": "지원하기"
   },
   "AboutPage": {
@@ -186,9 +186,11 @@
     "Campus_Safety_Programs_2": "기숙사 안전 프로그램 및 동행 서비스",
     "Campus_Safety_Reporting_System_Title": "FBI-국가 사건 기반 보고 시스템",
     "Campus_Safety_Reporting_System_1": "스토니브룩 대학교",
-    "China_Engagement_1": "스토니브룩 대학교는 100개 이상의 국가에서 온 3,400명 이상의 국제 학생이 재학 중이며, 이 중 약 1,500명이 중국 출신입니다.",
-    "China_Engagement_2": "본 대학교는 전 세계 유명 기관들과의 글로벌 네트워크 파트너십을 자랑하며, 베이징대학교, 칭화대학교, 동제대학교, 안휘대학교 등 중국 최고 대학들과 강한 유대를 유지하고 있습니다.",
-    "China_Engagement_3": "2020년, 스토니브룩과 안휘대학교는 글로벌 역량을 갖춘 졸업생을 양성하기 위해 안휘대학교 내 스토니브룩 연구소(SBIAHU)를 설립했습니다. 안휘성 최초의 미중 합동 연구소인 SBIAHU는 양 기관의 학술적 강점을 결합하여 STEM 교육에 중점을 둡니다."
+    "Korea_Engagement_Title": "스토니브룩의 한국 협력 및 교류",
+    "Korea_Engagement_1": "Stony Brook University는 전 세계 100여 개국에서 온 3,000명 이상의 국제학생이 재학 중인 글로벌 연구 중심 대학으로, 한국 학생들 역시 학업과 연구, 다양한 캠퍼스 활동을 통해 활발하게 글로벌 역량을 키워가고 있습니다.",
+    "Korea_Engagement_2": "스토니브룩대학교는 한국 내 여러 대학 및 교육기관과의 학부 교환학생, 단기 프로그램, 연계 교육 과정을 통해 지속적인 학술·교육 교류를 이어오고 있으며, 서울대학교, 연세대학교, 고려대학교, 서강대학교를 비롯한 주요 국내 대학들과의 교류 프로그램을 운영하고 있습니다.",
+    "Korea_Engagement_3": "대학원 과정에서는 서울과학종합대학원대학교(aSSIST)와 협력하여 MS in Technology Management – MBA 글로벌 복수학위 프로그램을 공동 운영하고 있으며, 이를 통해 기술 기반 산업 종사자를 위한 실무 중심의 글로벌 경영 교육을 제공하고 있습니다.",
+    "Korea_Engagement_4": "스토니브룩대학교는 앞으로도 한·미 간 학부 및 대학원 수준의 교육·연구 협력을 확대하여, 한국 학생들이 세계 무대에서 성장할 수 있도록 적극 지원할 것입니다."
   },
   "FlyPage": {
     "title": "FLY Program | SBU",
@@ -348,6 +350,7 @@
     "For_Questions_About_Admissions": "입학 문의",
     "Tel": "전화",
     "Email": "이메일",
-    "WeChat": "위챗"
+    "WeChat": "위챗",
+    "KakaoTalk": "카카오톡 ID"
   }
 }

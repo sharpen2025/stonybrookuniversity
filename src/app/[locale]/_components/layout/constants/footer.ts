@@ -22,11 +22,11 @@ export const footerData: FooterItem[] = [
 
 export const footerSocialData = [
   {
-    icon: "/images/footer/wechat.svg",
-    href: "https://mp.weixin.qq.com/s/Opb8bbocVBOvu42IFRn6Aw?scene=1",
+    icon: "/images/footer/instagram.svg",
+    href: "https://www.instagram.com/stonybrook_kr/",
   },
   {
-    icon: "/images/footer/xiaohongshu.svg",
-    href: "https://www.xiaohongshu.com/user/profile/623065ab0000000021024a44?xsec_token=YBqBbofYsnFb-cRyZX3fqd42kp9v8vECFspP_UaoKXEgg=&xsec_source=app_share&xhsshare=CopyLink&appuid=623065ab0000000021024a44&apptime=1753330977&share_id=20c03de326b64aed9d1ecbfcb963648b",
+    icon: "/images/footer/naver.svg",
+    href: "https://blog.naver.com/stonybrook_kr",
   },
 ];
